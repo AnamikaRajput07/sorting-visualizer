@@ -1,0 +1,103 @@
+.App {
+  text-align: center;
+}
+/* * Styles for Notification Messages and Confirmation Modal
+ * These should be added to your existing App.css file.
+ */
+
+/* General Notification Message (when confirmation is NOT active) */
+.notification-message {
+    /* Toast positioning */
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999;
+    
+    /* Neumorphism styling */
+    width: auto;
+    max-width: 450px;
+    margin: 0;
+    padding: 12px 20px;
+    text-align: center;
+    font-weight: 600;
+    color: #333;
+    border-radius: 12px;
+    background-color: #ecf0f3;
+    box-shadow: 5px 5px 15px #b3b3b3, -5px -5px 15px #ffffff;
+    
+    /* Animation for visibility (optional but recommended) */
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+
+/* Confirmation Modal Overlay (full screen dim background) */
+.confirmation-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* Dark semi-transparent overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(2px); /* Subtle blur effect */
+}
+
+/* Confirmation Modal Box (styled as a centered card, still needed for yes/no flow) */
+.confirmation-modal {
+    background-color: #ecf0f3;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    font-size: 18px;
+    color: #333;
+    /* Neumorphism style for the modal box */
+    box-shadow: 10px 10px 20px #b3b3b3, -10px -10px 20px #ffffff;
+}
+
+/* Container for confirmation buttons */
+.confirmation-buttons {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 25px;
+    gap: 15px;
+}
+
+/* Styling for the confirmation buttons (inherits .neu-button styles) */
+.confirmation-modal .neu-button {
+    padding: 10px 20px;
+    font-size: 15px;
+}
+
+/* Yes/Confirm Button (Can use a stronger color hint) */
+.confirm-yes {
+    color: #007bff; /* Blue text for positive action */
+}
+/* No/Cancel Button */
+.confirm-no {
+    color: #ff6b6b; /* Red text for negative action */
+}
+
+/* Adjusting disabled styles for controls when modal is active */
+.controls-container input:disabled,
+.controls-container select:disabled,
+.controls-container button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    /* Maintain pressed-in look for disabled dropdowns and inputs */
+    box-shadow: inset 2px 2px 5px #b3b3b3, inset -2px -2px 5px #ffffff;
+}
+
+/* Override the default button disabled style to prevent active shadow when disabled */
+.neu-button:disabled {
+    box-shadow: 5px 5px 15px #b3b3b3, -5px -5px 15px #ffffff;
+}
+.neu-button:disabled:active {
+    box-shadow: 5px 5px 15px #b3b3b3, -5px -5px 15px #ffffff;
+}
